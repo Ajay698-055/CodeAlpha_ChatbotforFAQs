@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI FAQ Chatbot</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="header">
+            🤖 AI FAQ Chatbot
+        </div>
+
+        <div class="chat-box">
+
+            {% if question %}
+
+            <div class="user-message">
+                {{ question }}
+            </div>
+
+            <div class="bot-message">
+                {{ answer }}
+            </div>
+
+            {% else %}
+
+            <div class="welcome">
+                <h2>👋 Welcome!</h2>
+                <br>
+                <p>
+                    Ask me anything about:
+                </p>
+
+                <br>
+
+                <ul>
+                    <li>Artificial Intelligence</li>
+                    <li>Machine Learning</li>
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                    <li>Git & GitHub</li>
+                    <li>SQL</li>
+                    <li>Cloud Computing</li>
+                    <li>Cyber Security</li>
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <form method="POST" class="input-area">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Type your question here..."
+                required
+                autocomplete="off">
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
